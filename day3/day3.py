@@ -1,12 +1,14 @@
 f = open('day3/input.txt')
 grid = f.read().split("\n")
 n=len(grid)
+
 sq = 0
 for c in range(n-1):
     for r in range(n-1):
         if grid[r][c] == "#":
-            for cc in range(c+1, n):
-                rr = r + cc-c
+            for k in range(1, n-c):
+                cc = c + k
+                rr = r + k
                 if rr <= n-1:
                     if [grid[rr][cc], grid[r][cc], grid[rr][c]] == ['#', '#', '#']:
                         sq += 1
